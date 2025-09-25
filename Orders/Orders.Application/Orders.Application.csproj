@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Framework\Framework.Authentication\Framework.Authentication.csproj" />
+		<ProjectReference Include="..\Orders.Domain\Orders.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="AutoMapper" />
+		<Using Include="Framework.Infrastructure.Outputs" />
+		<Using Include="MediatR" />
+		<Using Include="Microsoft.EntityFrameworkCore" />
+	</ItemGroup>
+</Project>

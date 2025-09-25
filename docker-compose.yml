@@ -1,0 +1,65 @@
+services:
+  gateway.ocelot:
+    image: gateway.ocelot:latest
+    container_name: gateway.ocelot
+    build:
+      context: .
+      dockerfile: Gateway/Gateway.Ocelot/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+    ports:
+      - "15000:8080"
+      - "15001:8081"
+      
+  authentication:
+    image: authentication:latest
+    container_name: authentication
+    build:
+      context: .
+      dockerfile: Authentication/Authentication.Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+    ports:
+      - "15002:8080"
+      - "15003:8081"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+  panel:
+    image: orders:latest
+    container_name: orders
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+    build:
+      context: .
+      dockerfile: Orders/Orders.Api/Dockerfile
+    ports:
+      - "15004:8080"
+      - "15005:8081"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+  management:
+    image: management:latest
+    container_name: management
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+    build:
+      context: .
+      dockerfile: Management/Management.Api/Dockerfile
+    ports:
+      - "15006:8080"
+      - "15007:8081"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro

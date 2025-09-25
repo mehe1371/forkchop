@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Framework\Framework.Authentication\Framework.Authentication.csproj" />
+		<ProjectReference Include="..\..\Framework\Framework.Contracts\Framework.Contracts.csproj" />
+		<ProjectReference Include="..\Authentication.Domain\Authentication.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Framework.Infrastructure.Outputs" />
+		<Using Include="MediatR" />
+		<Using Include="Authentication.Domain.Entities" />
+		<Using Include="Microsoft.EntityFrameworkCore" />
+	</ItemGroup>
+</Project>
